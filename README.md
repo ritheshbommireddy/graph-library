@@ -30,7 +30,7 @@ classDiagram
     graphBase <|-- directedGraph
     graphBase <|-- weightedGraph
     graphBase <|-- WeightedDirected
-    
+
 Each Specialized class inherits common grpah functionality from graphBase while implementing its own edge insertion and appropriate degree information.
 ### Graph Classes
 
@@ -142,6 +142,7 @@ Let
 | `Prim's Algorithm`   | (O(ElogE))   |
 
 ## Author
-**Rithesh Reddy Bommireddy**
-B.Tech, Electronics and Electrical Communication Engineering
+
+**Rithesh Reddy Bommireddy**  
+B.Tech, Electronics and Electrical Communication Engineering  
 Indian Institute of Technology Kharagpur
