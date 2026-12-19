@@ -126,7 +126,9 @@ std::vector<long long> graphBase :: dijkstra(int source) const {
         for(const auto& edge : adj[u-1]){
             int v = edge.first;
             int weight = edge.second;
-            if(distance[u] > LLONG_MAX - weight) continue;
+            if(distance[u] > LLONG_MAX - weight) {
+                throw std::overflow_error("Shortest Path distance cannot exceed long long range");
+            }
             if(distance[v] > distance[u] + weight){
                 distance[v] = distance[u] + weight;
                 pq.push({-distance[v],v});
@@ -177,6 +179,9 @@ std::vector<long long> graphBase :: bellmanFord(int source) const {
         for(const auto& edge : adj[u-1]){
             int v = edge.first;
             int weight = edge.second;
+
+            if(weight > 0 && distance[u] > LLONG_MAX - weight) continue;
+            if(weight < 0 && distance[u] < LLONG_MIN - weight) continue;
 
             if(distance[u] + weight < distance[v]){
                 throw std::invalid_argument("Graph contains a reachable negative-weight cycle");

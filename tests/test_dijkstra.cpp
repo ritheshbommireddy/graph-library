@@ -128,6 +128,20 @@ void testUnweightedGraph() {
     cout << "Unweighted graph Dijkstra passed\n";
 }
 
+void testLargeWeights(){
+    weightedGraph g;
+    for(int i = 0; i<3;i++){
+        g.addVertex();
+    }
+    g.addEdge(1, 2, 2000000000);
+    g.addEdge(2, 3, 2000000000);
+    auto dist = g.dijkstra(1);
+    assert(dist[1] == 0);
+    assert(dist[2] == 2000000000LL);
+    assert(dist[3] == 4000000000LL);
+    cout<<"Large Weight Test Passed";
+}
+
 int main() {
     testUndirectedDijkstra();
     testDirectedDijkstra();
@@ -135,6 +149,7 @@ int main() {
     testNegativeWeightRejection();
     testInvalidSource();
     testUnweightedGraph();
+    testLargeWeights();
 
     cout << "\nAll Dijkstra tests passed!\n";
 }

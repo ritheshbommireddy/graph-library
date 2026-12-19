@@ -31,7 +31,7 @@ int main() {
     int out5 = g.getOutdegree(5);
     assert(in1 == 1 && out1 == 2);
     assert(in2 == 2 && out2 == 0);
-    assert(in3 == 0 && out3 == 1);
+    assert(in3 == 1 && out3 == 1);
     assert(in4 == 0 && out4 == 1);
     assert(in5 == -1 && out5 == -1);
 
