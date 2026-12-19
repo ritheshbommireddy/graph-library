@@ -141,12 +141,12 @@ The following example demonstrates creating an undirected graph and performing B
 - Does not modify the original graph.
 
 ## Error Handling
-The library uses standard C++ exceptions for invalid operations: 
+The library uses standard C++ exceptions to handle invalid operations and unsupported Algorithm conditions. 
 | Exception | Condition |
 | :--- | :--- |
-| `std::out_of_range` | An invalid Vertex ID is supplied. |
-| `std::invalid_argument` | A self-loop, duplicate edge, or unsupported operation is attempted |
-
+| `std::invalid_argument` | Invalid vertex IDs supplied to algorithms, self-loops, duplicate edges, or unsupported algorithm conditions. |
+| `std::out_of_range` | Accessing an element outside a valid range, whenever range-checked access is used. |
+| `std::overflow_error` | Dijkstra's algorithm encounters a candidate path distance exceeding the long long range. |
 ## Algorithm Complexity
 Let
 - (V) = Number of Vertices
