@@ -1,9 +1,9 @@
 # Graph Algorithms Library(C++)
 A modular C++ graph algorithms library supporting undirected, directed, weighted undirected and weighted directed graphs.
-The library provides a reusable implementation of common graph operations and algorithms, with an emphasis on Object-Oriented Design, and efficient graph Processing.
+The library provides a reusable implementation of common graph operations and algorithms, with an emphasis on Object-Oriented Design, and efficient graph processing.
 
 ## Features
-- Four graph representation:
+- Four graph representations:
     - Unweighted Undirected graph
     - Unweighted Directed graph
     - Weighted Undirected Graph
@@ -113,7 +113,7 @@ The following example demonstrates creating an undirected graph and performing B
 - **Explicit Vertex Creation:** Both endpoints of an edge must already exist. Adding an edge does not implicitly create vertices.
 - **Self-Loops:** Self-loops are not allowed.
 - **Duplicate Edges:** Duplicate edges are not allowed. For undirected graphs, inserting an edge in reverse order is also treated as a duplicate. For directed graphs, reverse-direction edges are treated as distinct edges.
-- **Edge Weights:** Weighted graphs support positive, zero, and negative edge weights. Use Bellman-Ford where negative edge weights are present which also detects negative-cycle in the graph.
+- **Edge Weights:** Weighted graphs support positive, zero, and negative edge weights. Use Bellman-Ford when negative edge weights are present; it also detects reachable negative-weight cycles.
 - **Minimum Spanning Tree:** Prim's algorithm is available for weighted undirected graphs and requires the graph to be connected.
 - **Topological Sorting:** Topological sorting is available for directed graphs. It throws an exception if the graph contains a cycle. 
 
@@ -125,8 +125,8 @@ The following example demonstrates creating an undirected graph and performing B
 - Supports disconnected graphs. Unreachable vertices retain LLONG_MAX as their distance.
 - Returns a `std::vector<long long>` containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
 - Throws `std::invalid_argument` if the source vertex is invalid.
-- throw `std::overflow_error` if a candidate path distance exceeds the `long long` range.
-- Does not modify the Original graph.
+- Throws `std::overflow_error` if a candidate path distance exceeds the `long long` range.
+- Does not modify the original graph.
 
 ### Bellman-Ford Shortest Path Algorithm
 - Computes the shortest-path distances from a specified source vertex to all other vertices.
@@ -150,8 +150,8 @@ The library uses standard C++ exceptions to handle invalid inputs and unsupporte
 | `std::overflow_error` | A candidate path distance in Dijkstra's algorithm exceeds the `long long` range. |
 ## Algorithm Complexity
 Let
-- (V) = Number of Vertices
-- (E) = Number of edges
+- (`V`) = Number of Vertices
+- (`E`) = Number of edges
 
 | Algorithm | Time Complexity |
 | :--- | :--- |
@@ -159,10 +159,10 @@ Let
 | `DFS` | $O(V + E)$ |
 | `Connected Components` | $O(V + E)$ |
 | `Bipartite Detection` | $O(V + E)$ |
-| `Topological Sort(Kahn's)` | $(V + E)logV$ |
-| `Dijkstra's Algorithm`    | $O(V + E) logV$ |
+| `Topological Sort(Kahn's)` | $O((V + E)\logV)$ |
+| `Dijkstra's Algorithm`    | $O((V + E)\logV)$ |
 | `Bellman-Ford Algorithm`   | $O(VE)$   |
-| `Prim's Algorithm`   | $O(ElogE)$   |
+| `Prim's Algorithm`   | $O(E\logE)$   |
 
 ## Author
 
