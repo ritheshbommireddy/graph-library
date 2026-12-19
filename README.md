@@ -30,7 +30,7 @@ classDiagram
     graphBase <|-- weightedGraph
     graphBase <|-- WeightedDirected
 ```
-Each Specialized class inherits common grpah functionality from `graphBase` while implementing its own edge insertion and appropriate degree information.
+Each specialized class inherits common graph functionality from `graphBase` while implementing its own edge insertion and appropriate degree information.
 ### Graph Classes
 
 | Class | Description |
@@ -121,10 +121,10 @@ The following example demonstrates creating an undirected graph and performing B
 - Computes the Shortest-path distance from a specified source vertex to all other vertices.
 - Uses an adjacency list and a max-heap implementation with negated distances for efficient vertex selection.
 - Supports both weighted and unweighted graphs (unweighted edges are treated as having weight 1).
-- Requires all edge-weights to be non-negative. Throws `std::invalid_argument` if the graph contain negative edge weights.
+- Requires all edge weights to be non-negative. Throws `std::invalid_argument` if the graph contains negative edge weights.
 - Supports disconnected graphs. Unreachable vertices retain LLONG_MAX as their distance.
-- Returns a std::vector<`long long`> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
-- throw `std::invalid_argument` if the input is invalid.
+- Returns a `std::vector<long long>` containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
+- Throws `std::invalid_argument` if the source vertex is invalid.
 - throw `std::overflow_error` if a candidate path distance exceeds the `long long` range.
 - Does not modify the Original graph.
 
@@ -136,19 +136,18 @@ The following example demonstrates creating an undirected graph and performing B
 - Detects reachable negative-weight cycles and throws `std::invalid_argument`.
 - Supports disconnected graphs. Unreachable vertices retain `LLONG_MAX` as their distance.
 - Includes overflow and underflow protection for distance calculations.
-- Returns a `std::vector`<`long long`> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
+- Returns a `std::vector<long long>` containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
 - Throws `std::invalid_argument` if the source vertex is invalid.
 - Does not modify the original graph.
 
 ## Error Handling
-The library uses standard C++ exceptions to handle invalid operations and unsupported Algorithm conditions. 
+The library uses standard C++ exceptions to handle invalid inputs and unsupported operations.
+
 | Exception | Condition |
 | :--- | :--- |
-| `std::out_of_range` | An invalid vertex ID is supplied to BFS, DFS or edge insertion operations. |
-| `std::invalid_argument` | 
-
-Invalid source vertices in shortest-path algorithms, self-loops, duplicate edges, negative edge weights in `Dijkstra`, unsupported operations, disconnected graphs in Prim's algorithm, or reachable negative-weight cycles in Bellman–Ford. |
-| `std::overflow_error` | A candidate path distance in `Dijkstra`'s algorithm exceeds the `long long` range. |
+| `std::out_of_range` | An invalid vertex ID is supplied to BFS, DFS, or edge insertion operations. |
+| `std::invalid_argument` | Invalid source vertices in shortest-path algorithms, self-loops, duplicate edges, negative edge weights in Dijkstra, unsupported operations, disconnected graphs in Prim's algorithm, or reachable negative-weight cycles in Bellman-Ford. |
+| `std::overflow_error` | A candidate path distance in Dijkstra's algorithm exceeds the `long long` range. |
 ## Algorithm Complexity
 Let
 - (V) = Number of Vertices
@@ -156,14 +155,14 @@ Let
 
 | Algorithm | Time Complexity |
 | :--- | :--- |
-| `BFS` | (O(V + E)) |
-| `DFS` | (O(V + E)) |
-| `Connected Components` | (O(V + E)) |
-| `Bipartite Detection` | (O(V + E)) |
-| `Topological Sort(Kahn's)` | ((V + E)logV) |
-| `Dijkstra's Algorithm`    | (O(V + E) logV) |
-| `Bellman-Ford Algorithm`   | (O(VE))   |
-| `Prim's Algorithm`   | (O(ElogE))   |
+| `BFS` | $O(V + E)$ |
+| `DFS` | $O(V + E)$ |
+| `Connected Components` | $O(V + E)$ |
+| `Bipartite Detection` | $O(V + E)$ |
+| `Topological Sort(Kahn's)` | $(V + E)logV$ |
+| `Dijkstra's Algorithm`    | $O(V + E) logV$ |
+| `Bellman-Ford Algorithm`   | $O(VE)$   |
+| `Prim's Algorithm`   | $O(ElogE)$   |
 
 ## Author
 
