@@ -126,7 +126,7 @@ std::vector<long long> graphBase :: dijkstra(int source) const {
         for(const auto& edge : adj[u-1]){
             int v = edge.first;
             int weight = edge.second;
-
+            if(distance[u] > LLONG_MAX - weight) continue;
             if(distance[v] > distance[u] + weight){
                 distance[v] = distance[u] + weight;
                 pq.push({-distance[v],v});
@@ -155,8 +155,9 @@ std::vector<long long> graphBase :: bellmanFord(int source) const {
             }
             for(const auto& edge : adj[u-1]){
                 int v = edge.first;
-                int weight = edge.second;
-
+                long long weight = edge.second;
+                if(weight > 0 && distance[u] > LLONG_MAX - weight) continue;
+                if(weight < 0 && distance[u] < LLONG_MIN - weight) continue;
                 long long newDistance = distance[u] + weight;
 
                 if(newDistance < distance[v]){

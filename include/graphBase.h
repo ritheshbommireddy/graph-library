@@ -9,6 +9,7 @@
 #include <queue>
 #include <limits>
 #include <functional>
+#include <climits>
 
 struct BFSResult {
     std::vector<int> order;
