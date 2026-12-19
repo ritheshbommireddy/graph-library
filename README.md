@@ -10,7 +10,6 @@ The library provides a reusable implementation of common graph operations and al
     - Weighted Directed Graph
 - Dynamic Vertex and edge insertion.
 - Degree tracking for undirected and directed graphs.
-- Degree tracking for undirected and directed graphs.
 - Breadth-First Search (BFS).
 - Depth-First Search (DFS).
 - Connected Components.
@@ -43,7 +42,7 @@ Each Specialized class inherits common grpah functionality from graphBase while 
 | `WeightedDirected` | Represents a directed, weighted graph. |
 
 ## Project Structure
-
+```text
 graph-library/
 |
 |--include/         # Public Header Files
@@ -52,7 +51,7 @@ graph-library/
 |--examples/        # Usage examples
 |--CmakeLists.txt   # Build Configuration
 |--README.md        # Project Documentation
-
+```
 ## Build Instructions
 #### Prerequisites
 - C++17 compatible Compiler (GCC, Clang or MSVC)
@@ -114,9 +113,17 @@ The following example demonstrates creating an undirected graph and performing B
 - **Explicit Vertex Creation:** Both endpoints of an edge must already exist. Adding an edge does not implicitly create vertices.
 - **Self-Loops:** Self-loops are not allowed.
 - **Duplicate Edges:** Duplicate edges are not allowed. For undirected graphs, inserting an edge in reverse order is also treated as a duplicate. For directed graphs, reverse-direction edges are treated as distinct edges.
-- **Edge Weights:** Weighted graphs support positive, zero, and negative edge weights. Use Bellman-Ford where negative edge weights are present.
-- **Minimum Spanning Tree:** Prim's algorithm is available for weighted undirected graphs and requires the graph to be connecetd.
+- **Edge Weights:** Weighted graphs support positive, zero, and negative edge weights. Use Bellman-Ford where negative edge weights are present which also detects negative-cycle in the graph.
+- **Minimum Spanning Tree:** Prim's algorithm is available for weighted undirected graphs and requires the graph to be connected.
 - **Topological Sorting:** Topological sorting is available for directed graphs. It throws an exception if the graph contains a cycle. 
+
+### Dijkstra's Shortest Path Algorithm
+- Computes shortest-path distances from a specified source vertex to all other vertices.
+- Uses an adjacency list and a min-priority queue for efficient vertex selection.
+- Supports both weighted and unweighted graphs(unweighted edges are treated as having weight 1).
+- Supports disconnected graphs; unreachable vertices retain an infinty/sentinel distance
+- Rejects graphs containing negative-edge weights
+- Does not modify the Original graph. 
 
 ## Error Handling
 The library uses standard C++ exceptions for invalid operations: 
