@@ -121,12 +121,24 @@ The following example demonstrates creating an undirected graph and performing B
 - Computes the Shortest-path distance from a specified source vertex to all other vertices.
 - Uses an adjacency list and a max-heap implementation with negated distances for efficient vertex selection.
 - Supports both weighted and unweighted graphs (unweighted edges are treated as having weight 1).
-- Requires all edge-weights to be non-negative. Throws std::invalid_argument if the graph contain negative edge weights.
+- Requires all edge-weights to be non-negative. Throws `std::invalid_argument` if the graph contain negative edge weights.
 - Supports disconnected graphs. Unreachable vertices retain LLONG_MAX as their distance.
 - Returns a std::vector<long long> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
-- throw std::invalid_argument if the input is invalid.
-- throw std::overflow_error if a candidate path distance exceeds the long long range.
-- Does not modify the Original graph. 
+- throw `std::invalid_argument` if the input is invalid.
+- throw `std::overflow_error` if a candidate path distance exceeds the long long range.
+- Does not modify the Original graph.
+
+### Bellman-Ford Shortest Path Algorithm
+- computes the shortest-path distances from a specified source vertex to all other vertices.
+- Supports positive, zero, and negative edge weights.
+- Uses an adjacency list to relax all edges for atmost (V-1) Iterations.
+- Implements early termination when no distance is updated during an iteration.
+- Detects reachable negative cycle and throws `std::invalid_argument`.
+- Supports disconnected graphs, unreachable vertices retain LLONG_MAX as their distance.
+- Includes overflow and Underflow protection for distance calculations.
+- Returns a std::vector<long long> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
+- Throw `std::invalid_argument` if the source vertex is invalid.
+- Does not modify the original graph.
 
 ## Error Handling
 The library uses standard C++ exceptions for invalid operations: 
