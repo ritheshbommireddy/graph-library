@@ -144,9 +144,11 @@ The following example demonstrates creating an undirected graph and performing B
 The library uses standard C++ exceptions to handle invalid operations and unsupported Algorithm conditions. 
 | Exception | Condition |
 | :--- | :--- |
-| `std::invalid_argument` | Invalid vertex IDs supplied to algorithms, self-loops, duplicate edges, or unsupported algorithm conditions. |
-| `std::out_of_range` | Accessing an element outside a valid range, whenever range-checked access is used. |
-| `std::overflow_error` | Dijkstra's algorithm encounters a candidate path distance exceeding the long long range. |
+| `std::out_of_range` | An invalid vertex ID is supplied to BFS, DFS or edge insertion operations. |
+| `std::invalid_argument` | 
+
+Invalid source vertices in shortest-path algorithms, self-loops, duplicate edges, negative edge weights in Dijkstra, unsupported operations, disconnected graphs in Prim's algorithm, or reachable negative-weight cycles in Bellman–Ford. |
+| `std::overflow_error` | A candidate path distance in Dijkstra's algorithm exceeds the long long range. |
 ## Algorithm Complexity
 Let
 - (V) = Number of Vertices
