@@ -24,13 +24,13 @@ The library provides a reusable implementation of common graph operations and al
 
 ## Class Architecture
 The library follows an object-oriented design with a common base and four specialized graph classes.
-
+```mermaid
 classDiagram
     graphBase <|-- graph
     graphBase <|-- directedGraph
     graphBase <|-- weightedGraph
     graphBase <|-- WeightedDirected
-
+```
 Each Specialized class inherits common grpah functionality from graphBase while implementing its own edge insertion and appropriate degree information.
 ### Graph Classes
 
