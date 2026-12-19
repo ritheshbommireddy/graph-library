@@ -15,7 +15,7 @@ The library provides a reusable implementation of common graph operations and al
 - Connected Components.
 - Bipartite Graph Detection.
 - Topological Sorting using Kahn's Algorithm.
-- Dijkstra's Shortest Path Algorithm.
+- `Dijkstra`'s Shortest Path Algorithm.
 - Bellman-Ford Shortest Path Algorithm.
 - Minimum Spanning Tree using Prim's Algorithm.
 - Input Validation and exception handling.
@@ -30,7 +30,7 @@ classDiagram
     graphBase <|-- weightedGraph
     graphBase <|-- WeightedDirected
 ```
-Each Specialized class inherits common grpah functionality from graphBase while implementing its own edge insertion and appropriate degree information.
+Each Specialized class inherits common grpah functionality from `graphBase` while implementing its own edge insertion and appropriate degree information.
 ### Graph Classes
 
 | Class | Description |
@@ -123,9 +123,9 @@ The following example demonstrates creating an undirected graph and performing B
 - Supports both weighted and unweighted graphs (unweighted edges are treated as having weight 1).
 - Requires all edge-weights to be non-negative. Throws `std::invalid_argument` if the graph contain negative edge weights.
 - Supports disconnected graphs. Unreachable vertices retain LLONG_MAX as their distance.
-- Returns a std::vector<long long> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
+- Returns a std::vector<`long long`> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
 - throw `std::invalid_argument` if the input is invalid.
-- throw `std::overflow_error` if a candidate path distance exceeds the long long range.
+- throw `std::overflow_error` if a candidate path distance exceeds the `long long` range.
 - Does not modify the Original graph.
 
 ### Bellman-Ford Shortest Path Algorithm
@@ -136,7 +136,7 @@ The following example demonstrates creating an undirected graph and performing B
 - Detects reachable negative-weight cycles and throws `std::invalid_argument`.
 - Supports disconnected graphs. Unreachable vertices retain `LLONG_MAX` as their distance.
 - Includes overflow and underflow protection for distance calculations.
-- Returns a std::vector<long long> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
+- Returns a `std::vector`<`long long`> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
 - Throws `std::invalid_argument` if the source vertex is invalid.
 - Does not modify the original graph.
 
@@ -147,8 +147,8 @@ The library uses standard C++ exceptions to handle invalid operations and unsupp
 | `std::out_of_range` | An invalid vertex ID is supplied to BFS, DFS or edge insertion operations. |
 | `std::invalid_argument` | 
 
-Invalid source vertices in shortest-path algorithms, self-loops, duplicate edges, negative edge weights in Dijkstra, unsupported operations, disconnected graphs in Prim's algorithm, or reachable negative-weight cycles in Bellman–Ford. |
-| `std::overflow_error` | A candidate path distance in Dijkstra's algorithm exceeds the long long range. |
+Invalid source vertices in shortest-path algorithms, self-loops, duplicate edges, negative edge weights in `Dijkstra`, unsupported operations, disconnected graphs in Prim's algorithm, or reachable negative-weight cycles in Bellman–Ford. |
+| `std::overflow_error` | A candidate path distance in `Dijkstra`'s algorithm exceeds the `long long` range. |
 ## Algorithm Complexity
 Let
 - (V) = Number of Vertices
