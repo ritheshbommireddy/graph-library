@@ -29,12 +29,16 @@ int WeightedDirected :: addVertex(){
 }
 
 int WeightedDirected :: getIndegree(int vertex) const {
-    return inDegree[vertex];
-}
+    if(isValidVertex(vertex))
+        return inDegree[vertex];
+    else return -1;
+    }
 
 int WeightedDirected :: getOutdegree(int vertex) const {
-    return outDegree[vertex];
-}
+    if(isValidVertex(vertex))
+        return outDegree[vertex];
+    else return -1;
+    }
 
 bool WeightedDirected :: isBipartite() const {
     throw std::invalid_argument("Bipartite Function is not defined for Directed Graphs");

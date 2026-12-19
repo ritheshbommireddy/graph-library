@@ -29,7 +29,9 @@ int weightedGraph :: addVertex(){
 }
 
 int weightedGraph :: getDegree(int vertex) const {
-    return degree[vertex];
+    if(isValidVertex(vertex))
+        return degree[vertex];
+    else return -1;
 }
 
 MSTResult weightedGraph :: minimumSpanningTree() const{
