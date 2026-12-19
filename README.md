@@ -118,11 +118,14 @@ The following example demonstrates creating an undirected graph and performing B
 - **Topological Sorting:** Topological sorting is available for directed graphs. It throws an exception if the graph contains a cycle. 
 
 ### Dijkstra's Shortest Path Algorithm
-- Computes shortest-path distances from a specified source vertex to all other vertices.
-- Uses an adjacency list and a min-priority queue for efficient vertex selection.
-- Supports both weighted and unweighted graphs(unweighted edges are treated as having weight 1).
-- Supports disconnected graphs; unreachable vertices retain an infinty/sentinel distance
-- Rejects graphs containing negative-edge weights
+- Computes the Shortest-path distance from a specified source vertex to all other vertices.
+- Uses an adjacency list and a max-heap implementation with negated distances for efficient vertex selection.
+- Supports both weighted and unweighted graphs (unweighted edges are treated as having weight 1).
+- Requires all edge-weights to be non-negative. Throws std::invalid_argument if the graph contain negative edge weights.
+- Supports disconnected graphs. Unreachable vertices retain LLONG_MAX as their distance.
+- Returns a std::vector<long long> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
+- throw std::invalid_argument if the input is invalid.
+- throw std::overflow_error if a candidate path distance exceeds the long long range.
 - Does not modify the Original graph. 
 
 ## Error Handling
