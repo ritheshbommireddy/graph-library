@@ -30,7 +30,9 @@ int graph::addVertex(){
 }
 
 int graph :: getDegree(int vertex) const {
-    return degree[vertex];
+    if(isValidVertex(vertex))
+        return degree[vertex];
+    else return -1;
 }
 
 std::vector<std::vector<int>> graph :: connectedComponenets() const {

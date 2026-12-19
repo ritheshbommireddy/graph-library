@@ -28,11 +28,15 @@ int directedGraph:: addVertex(){
 }
 
 int directedGraph :: getIndegree(int vertex) const {
-    return inDegree[vertex];
+    if(isValidVertex(vertex))
+        return inDegree[vertex];
+    else return -1;
 }
 
 int directedGraph :: getOutdegree(int vertex) const{
-    return outDegree[vertex];
+    if(isValidVertex(vertex))
+        return outDegree[vertex];
+    else return -1;
 }
 
 std::vector<int> directedGraph :: topologicalSort() const {
