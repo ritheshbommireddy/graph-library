@@ -129,15 +129,15 @@ The following example demonstrates creating an undirected graph and performing B
 - Does not modify the Original graph.
 
 ### Bellman-Ford Shortest Path Algorithm
-- computes the shortest-path distances from a specified source vertex to all other vertices.
+- Computes the shortest-path distances from a specified source vertex to all other vertices.
 - Supports positive, zero, and negative edge weights.
-- Uses an adjacency list to relax all edges for atmost (V-1) Iterations.
+- Uses an adjacency list to relax all edges for at most (V-1) iterations.
 - Implements early termination when no distance is updated during an iteration.
-- Detects reachable negative cycle and throws `std::invalid_argument`.
-- Supports disconnected graphs, unreachable vertices retain LLONG_MAX as their distance.
-- Includes overflow and Underflow protection for distance calculations.
+- Detects reachable negative-weight cycles and throws `std::invalid_argument`.
+- Supports disconnected graphs. Unreachable vertices retain `LLONG_MAX` as their distance.
+- Includes overflow and underflow protection for distance calculations.
 - Returns a std::vector<long long> containing the shortest-path distances. Index 0 is unused due to 1-based indexing.
-- Throw `std::invalid_argument` if the source vertex is invalid.
+- Throws `std::invalid_argument` if the source vertex is invalid.
 - Does not modify the original graph.
 
 ## Error Handling
