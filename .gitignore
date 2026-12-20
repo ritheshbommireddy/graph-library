@@ -9,11 +9,13 @@ build.ninja
 .ninja_deps
 .ninja_log
 
+
 *.o
 *.obj
 *.exe
 *.dll
 *.a
+*.so
 *.lib
 
 .vscode/
