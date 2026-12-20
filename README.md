@@ -81,7 +81,7 @@ graph-library/
 ## Usage Example
 The following example demonstrates creating an undirected graph and performing BFS and DFS traversals
 
-```text
+```cpp
     #include "graph.h"
     #include <iostream>
     #include <vector>
