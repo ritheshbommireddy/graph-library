@@ -160,10 +160,10 @@ Let
 | `DFS` | $O(V + E)$ |
 | `Connected Components` | $O(V + E)$ |
 | `Bipartite Detection` | $O(V + E)$ |
-| `Topological Sort(Kahn's)` | $O((V + E)\`logV`)$ |
-| `Dijkstra's Algorithm`    | $O((V + E)\`logV`)$ |
+| `Topological Sort(Kahn's)` | $O((V + E)\log V)$ |
+| `Dijkstra's Algorithm` | $O((V + E)\log V)$ |
 | `Bellman-Ford Algorithm`   | $O(VE)$   |
-| `Prim's Algorithm`   | $O(E\`logE`)$   |
+| `Prim's Algorithm` | $O(E\log E)$ |
 
 ## Author
 
