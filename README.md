@@ -30,7 +30,7 @@ classDiagram
     graphBase <|-- weightedGraph
     graphBase <|-- WeightedDirected
 ```
-Each specialized class inherits common graph functionality from `graphBase` while implementing its own edge insertion and appropriate degree information.
+Each specialized class inherits common graph functionality from `graphBase` while implementing its own edge insertion logic and degree tracking.
 ### Graph Classes
 
 | Class | Description |
@@ -118,7 +118,7 @@ The following example demonstrates creating an undirected graph and performing B
 - **Topological Sorting:** Topological sorting is available for directed graphs. It throws an exception if the graph contains a cycle. 
 
 ### Dijkstra's Shortest Path Algorithm
-- Computes the Shortest-path distance from a specified source vertex to all other vertices.
+- Computes the shortest-path distance from a specified source vertex to all other vertices.
 - Uses an adjacency list and a max-heap implementation with negated distances for efficient vertex selection.
 - Supports both weighted and unweighted graphs (unweighted edges are treated as having weight 1).
 - Requires all edge weights to be non-negative. Throws `std::invalid_argument` if the graph contains negative edge weights.
@@ -131,7 +131,7 @@ The following example demonstrates creating an undirected graph and performing B
 ### Bellman-Ford Shortest Path Algorithm
 - Computes the shortest-path distances from a specified source vertex to all other vertices.
 - Supports positive, zero, and negative edge weights.
-- Uses an adjacency list to relax all edges for at most (V-1) iterations.
+- Uses an adjacency list to relax all edges for at most (`V - 1`) iterations.
 - Implements early termination when no distance is updated during an iteration.
 - Detects reachable negative-weight cycles and throws `std::invalid_argument`.
 - Supports disconnected graphs. Unreachable vertices retain `LLONG_MAX` as their distance.
@@ -148,10 +148,11 @@ The library uses standard C++ exceptions to handle invalid inputs and unsupporte
 | `std::out_of_range` | An invalid vertex ID is supplied to BFS, DFS, or edge insertion operations. |
 | `std::invalid_argument` | Invalid source vertices in shortest-path algorithms, self-loops, duplicate edges, negative edge weights in Dijkstra, unsupported operations, disconnected graphs in Prim's algorithm, or reachable negative-weight cycles in Bellman-Ford. |
 | `std::overflow_error` | A candidate path distance in Dijkstra's algorithm exceeds the `long long` range. |
+
 ## Algorithm Complexity
 Let
-- (`V`) = Number of Vertices
-- (`E`) = Number of edges
+- `V` = Number of Vertices
+- `E` = Number of edges
 
 | Algorithm | Time Complexity |
 | :--- | :--- |
@@ -159,10 +160,10 @@ Let
 | `DFS` | $O(V + E)$ |
 | `Connected Components` | $O(V + E)$ |
 | `Bipartite Detection` | $O(V + E)$ |
-| `Topological Sort(Kahn's)` | $O((V + E)\logV)$ |
-| `Dijkstra's Algorithm`    | $O((V + E)\logV)$ |
+| `Topological Sort(Kahn's)` | $O((V + E)\ `logV`)$ |
+| `Dijkstra's Algorithm`    | $O((V + E)\ `logV`)$ |
 | `Bellman-Ford Algorithm`   | $O(VE)$   |
-| `Prim's Algorithm`   | $O(E\logE)$   |
+| `Prim's Algorithm`   | $O(E\ `logE`)$   |
 
 ## Author
 
