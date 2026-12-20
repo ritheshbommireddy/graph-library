@@ -49,7 +49,7 @@ graph-library/
 |--src/             # Library Implementation files
 |--tests/           # Algorithms and graph Operation tests
 |--examples/        # Usage examples
-|--CmakeLists.txt   # Build Configuration
+|--CMakeLists.txt   # Build Configuration
 |--README.md        # Project Documentation
 ```
 ## Build Instructions
